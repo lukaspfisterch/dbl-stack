@@ -1,0 +1,46 @@
+services:
+  gateway:
+    image: lukaspfister/dbl-gateway:0.4.3
+    ports:
+      - "8010:8010"
+    environment:
+      DBL_GATEWAY_POLICY_MODULE: "dbl_policy.allow_all"
+      DBL_GATEWAY_POLICY_OBJECT: "policy"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      OLLAMA_HOST: "${OLLAMA_HOST:-http://host.docker.internal:11434}"
+      OPENAI_CHAT_MODEL_IDS: "${OPENAI_CHAT_MODEL_IDS:-}"
+      ANTHROPIC_MODEL_IDS: "${ANTHROPIC_MODEL_IDS:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  observer:
+    image: lukaspfister/dbl-observer:0.3.1
+    ports:
+      - "8020:8020"
+    environment:
+      OBSERVER_GATEWAY_BASE_URL: "http://gateway:8010"
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+  sync:
+    image: lukaspfister/dbl-sync:0.1.0
+    environment:
+      GATEWAY_URL: "http://gateway:8010"
+      OBSERVER_URL: "http://observer:8020"
+    depends_on:
+      - gateway
+      - observer
+    restart: unless-stopped
+
+  chat-client:
+    image: lukaspfister/dbl-chat-client:0.4.0
+    ports:
+      # Map host 5173 to container 80 (where Nginx listens)
+      - "5173:80"
+    depends_on:
+      - gateway
+      - observer
+    restart: unless-stopped
