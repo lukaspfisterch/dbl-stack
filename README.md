@@ -1,6 +1,12 @@
 # DBL Demo Stack (One-Go)
 
-A complete, local AI Governance environment in one command.
+The DBL Demo Stack is a local, end-to-end demonstration of AI governance.
+
+It shows how LLM usage can be wrapped in a deterministic boundary:
+every request becomes an explicit intent, every decision is recorded, and every execution is observable.
+
+This stack is not a product and not a framework.
+It is a reference environment to explore what happens when AI systems are treated like critical infrastructure instead of opaque services.
 
 Includes:
 - **DBL Gateway** (`lukaspfister/dbl-gateway`) - Multi-Provider Normative Layer (OpenAI, Anthropic, Ollama)
@@ -13,14 +19,20 @@ Includes:
 
 **Prerequisite:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) must be running.
 
-1. **Configure API Key**
+1. **Get the Code**
+   ```bash
+   git clone https://github.com/lukaspfisterch/dbl-stack.git
+   cd dbl-stack
+   ```
+
+2. **Configure API Key**
    Rename `.env.example` to `.env` and add your OpenAI Key:
    ```bash
    OPENAI_API_KEY=sk-...
    ```
    *(If you don't have one, the stack starts but LLM execution will fail safely)*
 
-2. **Run**
+3. **Run**
    Windows:
    ```powershell
    .\start_demo.ps1
