@@ -8,6 +8,8 @@ every request becomes an explicit intent, every decision is recorded, and every 
 This stack is not a product and not a framework.
 It is a reference environment to explore what happens when AI systems are treated like critical infrastructure instead of opaque services.
 
+![DBL Demo Stack](pictures/dbl_stack_demo.png)
+
 Includes:
 - **DBL Gateway** (`lukaspfister/dbl-gateway`) - Multi-Provider Normative Layer (OpenAI, Anthropic, Ollama)
 - **DBL Observer** (`lukaspfister/dbl-observer`) - The Visibility Layer
